@@ -14,6 +14,14 @@ project adheres to [Semantic Versioning](https://semver.org/).
   by `octocrab`. The ignore is scoped to that advisory ID, so any future
   `chrono` vulnerability advisory still fails the checks.
 
+### Security
+
+- Bump `serde_json` 1.0.154 → 1.0.157, fixing RUSTSEC-2026-0649 (deserializing
+  `RawValue` from a map skips JSON validation), RUSTSEC-2026-0650 (parsing
+  deeply nested JSON into `Value` can overflow the stack despite the 128-depth
+  limit), and RUSTSEC-2026-0659 (deserializing a `bool` map key from an input
+  with a non-ASCII key produces a non-UTF-8 error message)
+
 ## [0.18.4] - 2026-10-30
 
 ### Security

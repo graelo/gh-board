@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.18.5] - 2026-12-09
+
 ### Changed
 
 - Ignored `RUSTSEC-2026-0543` in `deny.toml` — `chrono` is unmaintained at all
@@ -634,7 +636,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
 Initial release — terminal dashboard for GitHub pull requests, issues, and
 notifications with configurable filters, themes, and keybindings.
 
-[Unreleased]: https://github.com/graelo/gh-board/compare/v0.18.4...HEAD
+[Unreleased]: https://github.com/graelo/gh-board/compare/v0.18.5...HEAD
+[0.18.5]: https://github.com/graelo/gh-board/compare/v0.18.4...v0.18.5
 [0.18.4]: https://github.com/graelo/gh-board/compare/v0.18.3...v0.18.4
 [0.18.3]: https://github.com/graelo/gh-board/compare/v0.18.2...v0.18.3
 [0.18.2]: https://github.com/graelo/gh-board/compare/v0.18.1...v0.18.2

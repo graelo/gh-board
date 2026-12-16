@@ -7,12 +7,16 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-16
+
 ### Changed
 
 - Migrated timestamps from Chrono to Jiff, including the public Rust domain
   types. Custom date formats now use Jiff's `strftime` directives.
 - Removed the Chrono unmaintained-advisory exception; Chrono is no longer in
   the dependency tree.
+- Updated dependencies, including octocrab 0.55 and iocraft 0.9.7, and
+  refreshed pinned CI action versions.
 
 ## [0.18.5] - 2026-12-09
 
@@ -643,7 +647,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
 Initial release — terminal dashboard for GitHub pull requests, issues, and
 notifications with configurable filters, themes, and keybindings.
 
-[Unreleased]: https://github.com/graelo/gh-board/compare/v0.18.5...HEAD
+[Unreleased]: https://github.com/graelo/gh-board/compare/v0.19.0...HEAD
+[0.19.0]: https://github.com/graelo/gh-board/compare/v0.18.5...v0.19.0
 [0.18.5]: https://github.com/graelo/gh-board/compare/v0.18.4...v0.18.5
 [0.18.4]: https://github.com/graelo/gh-board/compare/v0.18.3...v0.18.4
 [0.18.3]: https://github.com/graelo/gh-board/compare/v0.18.2...v0.18.3

@@ -123,7 +123,7 @@ pub struct AppProps<'a> {
 #[component]
 pub fn App<'a>(props: &AppProps<'a>, mut hooks: Hooks) -> impl Into<AnyElement<'a>> {
     let (width, height) = hooks.use_terminal_size();
-    let mut system = hooks.use_context_mut::<SystemContext>();
+    let system = hooks.use_context_mut::<SystemContext>();
     let should_exit = hooks.use_state(|| false);
 
     let config = props.config;

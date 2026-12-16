@@ -3,8 +3,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::{Arc, Mutex};
 
-use chrono::{DateTime, Utc};
 use iocraft::prelude::*;
+use jiff::Timestamp;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::app::{NavigationTarget, ViewKind};
@@ -44,7 +44,7 @@ struct Branch {
     name: String,
     is_current: bool,
     last_commit_message: String,
-    last_updated: Option<DateTime<Utc>>,
+    last_updated: Option<Timestamp>,
     ahead: u32,
     behind: u32,
     worktree_path: Option<PathBuf>,
@@ -233,6 +233,10 @@ fn get_branch_files(repo_path: &Path, branch: &str) -> Vec<BranchFile> {
         .collect()
 }
 
+fn parse_branch_timestamp(value: &str) -> Option<Timestamp> {
+    Timestamp::strptime("%Y-%m-%d %H:%M:%S %z", value).ok()
+}
+
 /// List local branches with metadata.
 fn list_branches(repo_path: &Path, repo_label: &str) -> Vec<Branch> {
     let output = Command::new("git")
@@ -266,9 +270,7 @@ fn list_branches(repo_path: &Path, repo_label: &str) -> Vec<Branch> {
             let is_current = parts[0].trim() == "*";
             let name = parts[1].to_owned();
             let last_commit_message = parts[2].to_owned();
-            let last_updated = DateTime::parse_from_str(parts[3].trim(), "%Y-%m-%d %H:%M:%S %z")
-                .ok()
-                .map(|dt| dt.with_timezone(&Utc));
+            let last_updated = parse_branch_timestamp(parts[3].trim());
 
             let (ahead, behind) = if name == default_branch {
                 (0, 0)
@@ -1884,7 +1886,7 @@ mod tests {
             name: name.to_owned(),
             is_current,
             last_commit_message: "test commit".to_owned(),
-            last_updated: Some(chrono::Utc::now()),
+            last_updated: Some(jiff::Timestamp::now()),
             ahead: 2,
             behind: 1,
             worktree_path: None,
@@ -2010,6 +2012,20 @@ mod tests {
         let branch = sample_branch("main", true);
         let row = branch_to_row(&branch, &theme, "relative", &empty_pr_map());
         assert_eq!(row.get("worktree").unwrap().text(), "");
+    }
+
+    #[test]
+    fn parse_branch_timestamp_preserves_offsets() {
+        let expected: Timestamp = "2025-01-15T10:00:00Z".parse().unwrap();
+        assert_eq!(
+            parse_branch_timestamp("2025-01-15 12:30:00 +0230"),
+            Some(expected)
+        );
+        assert_eq!(
+            parse_branch_timestamp("2025-01-15 05:00:00 -0500"),
+            Some(expected)
+        );
+        assert_eq!(parse_branch_timestamp("invalid"), None);
     }
 
     #[test]

@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use anyhow::{Context, Result};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use moka::future::Cache;
 use octocrab::Octocrab;
 use serde::{Deserialize, Serialize};
@@ -322,7 +322,7 @@ struct RawReview {
     #[serde(default)]
     body: String,
     #[serde(rename = "submittedAt")]
-    submitted_at: Option<DateTime<Utc>>,
+    submitted_at: Option<Timestamp>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -338,7 +338,7 @@ struct RawComment {
     #[serde(default)]
     body: String,
     #[serde(rename = "createdAt")]
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
 }
 
 #[derive(Debug, Deserialize)]
@@ -350,9 +350,9 @@ struct RawTimelineItem {
     #[serde(default)]
     body: Option<String>,
     #[serde(rename = "createdAt")]
-    created_at: Option<DateTime<Utc>>,
+    created_at: Option<Timestamp>,
     #[serde(rename = "submittedAt")]
-    submitted_at: Option<DateTime<Utc>>,
+    submitted_at: Option<Timestamp>,
     state: Option<ReviewState>,
     // MergedEvent / ClosedEvent / ReopenedEvent / HeadRefForcePushedEvent
     actor: Option<RawActor>,
@@ -370,7 +370,7 @@ struct RawDetailCommit {
     message_headline: String,
     author: Option<RawCommitAuthor>,
     #[serde(rename = "committedDate")]
-    committed_date: Option<DateTime<Utc>>,
+    committed_date: Option<Timestamp>,
     #[serde(rename = "statusCheckRollup")]
     status_check_rollup: Option<RawDetailStatusCheckRollup>,
 }
@@ -427,9 +427,9 @@ struct RawPullRequest {
     head_repository: Option<RawHeadRepository>,
     url: String,
     #[serde(rename = "updatedAt")]
-    updated_at: DateTime<Utc>,
+    updated_at: Timestamp,
     #[serde(rename = "createdAt")]
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
     author: Option<RawActor>,
     #[serde(rename = "authorAssociation")]
     author_association: Option<AuthorAssociation>,
@@ -532,9 +532,9 @@ struct RawCheckContext {
     #[serde(rename = "detailsUrl")]
     details_url: Option<String>,
     #[serde(rename = "startedAt")]
-    started_at: Option<DateTime<Utc>>,
+    started_at: Option<Timestamp>,
     #[serde(rename = "completedAt")]
-    completed_at: Option<DateTime<Utc>>,
+    completed_at: Option<Timestamp>,
     #[serde(rename = "checkSuite")]
     check_suite: Option<RawCheckSuite>,
     // StatusContext fields
@@ -579,9 +579,9 @@ struct RawIssue {
     state: IssueState,
     url: String,
     #[serde(rename = "updatedAt")]
-    updated_at: DateTime<Utc>,
+    updated_at: Timestamp,
     #[serde(rename = "createdAt")]
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
     author: Option<RawActor>,
     assignees: Option<Connection<RawAssignee>>,
     labels: Option<Connection<RawLabel>>,
@@ -1810,9 +1810,9 @@ struct RawFullPullRequest {
     head_repository: Option<RawHeadRepository>,
     url: String,
     #[serde(rename = "updatedAt")]
-    updated_at: DateTime<Utc>,
+    updated_at: Timestamp,
     #[serde(rename = "createdAt")]
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
     author: Option<RawActor>,
     #[serde(rename = "authorAssociation")]
     author_association: Option<AuthorAssociation>,
@@ -1926,9 +1926,9 @@ struct RawFullIssue {
     state: IssueState,
     url: String,
     #[serde(rename = "updatedAt")]
-    updated_at: DateTime<Utc>,
+    updated_at: Timestamp,
     #[serde(rename = "createdAt")]
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
     author: Option<RawActor>,
     assignees: Option<Connection<RawAssignee>>,
     labels: Option<Connection<RawLabel>>,

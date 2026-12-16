@@ -181,7 +181,7 @@ mod tests {
     use super::*;
     use crate::components::table::Cell;
     use crate::github::types::{NotificationReason, RepoRef};
-    use chrono::Utc;
+    use jiff::Timestamp;
 
     fn make_row(cells: &[(&str, &str)]) -> Row {
         cells
@@ -212,7 +212,7 @@ mod tests {
                 })
             },
             url: String::new(),
-            updated_at: Utc::now(),
+            updated_at: Timestamp::now(),
         }
     }
 

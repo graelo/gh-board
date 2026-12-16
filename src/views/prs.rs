@@ -3061,18 +3061,9 @@ fn build_sidebar_meta(
         )
     };
 
-    let fmt = "%Y-%m-%d %H:%M:%S";
-    let created_text = pr
-        .created_at
-        .with_timezone(&chrono::Local)
-        .format(fmt)
-        .to_string();
+    let created_text = crate::util::format_local_date(pr.created_at);
     let created_age = crate::util::format_date(&pr.created_at, "relative");
-    let updated_text = pr
-        .updated_at
-        .with_timezone(&chrono::Local)
-        .format(fmt)
-        .to_string();
+    let updated_text = crate::util::format_local_date(pr.updated_at);
     let updated_age = crate::util::format_date(&pr.updated_at, "relative");
 
     let lines_added = Some(format!("+{}", pr.additions));
@@ -3151,8 +3142,8 @@ mod tests {
             timeline_events: vec![],
             files: vec![],
             check_runs: vec![],
-            updated_at: chrono::Utc::now(),
-            created_at: chrono::Utc::now(),
+            updated_at: jiff::Timestamp::now(),
+            created_at: jiff::Timestamp::now(),
             url: String::new(),
             repo: None,
             comment_count: 0,

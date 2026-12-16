@@ -7,6 +7,13 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Migrated timestamps from Chrono to Jiff, including the public Rust domain
+  types. Custom date formats now use Jiff's `strftime` directives.
+- Removed the Chrono unmaintained-advisory exception; Chrono is no longer in
+  the dependency tree.
+
 ## [0.18.5] - 2026-12-09
 
 ### Changed

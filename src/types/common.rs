@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 // ---------------------------------------------------------------------------
@@ -129,7 +129,26 @@ pub struct Label {
 pub struct Comment {
     pub author: Option<Actor>,
     pub body: String,
-    pub created_at: DateTime<Utc>,
+    pub created_at: Timestamp,
+}
+
+#[cfg(test)]
+mod timestamp_tests {
+    use super::Comment;
+
+    #[test]
+    fn github_timestamp_deserializes_and_round_trips() {
+        let input =
+            r#"{"author":null,"body":"hello","created_at":"2025-01-15T12:30:00.123456789+02:30"}"#;
+        let comment: Comment = serde_json::from_str(input).unwrap();
+        assert_eq!(
+            comment.created_at.to_string(),
+            "2025-01-15T10:00:00.123456789Z"
+        );
+        let serialized = serde_json::to_string(&comment).unwrap();
+        let round_trip: Comment = serde_json::from_str(&serialized).unwrap();
+        assert_eq!(round_trip.created_at, comment.created_at);
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -137,7 +156,7 @@ pub struct Commit {
     pub sha: String,
     pub message: String,
     pub author: Option<String>,
-    pub committed_date: Option<DateTime<Utc>>,
+    pub committed_date: Option<Timestamp>,
     pub check_state: Option<CommitCheckState>,
 }
 
@@ -154,9 +173,9 @@ pub struct CheckRun {
     #[serde(default)]
     pub workflow_name: Option<String>,
     #[serde(default)]
-    pub started_at: Option<DateTime<Utc>>,
+    pub started_at: Option<Timestamp>,
     #[serde(default)]
-    pub completed_at: Option<DateTime<Utc>>,
+    pub completed_at: Option<Timestamp>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -179,7 +198,7 @@ pub struct Review {
     pub author: Option<Actor>,
     pub state: ReviewState,
     pub body: String,
-    pub submitted_at: Option<DateTime<Utc>>,
+    pub submitted_at: Option<Timestamp>,
 }
 
 /// A timeline event on a pull request or issue.
@@ -188,29 +207,29 @@ pub enum TimelineEvent {
     Comment {
         author: Option<String>,
         body: String,
-        created_at: DateTime<Utc>,
+        created_at: Timestamp,
     },
     Review {
         author: Option<String>,
         state: ReviewState,
         body: String,
-        submitted_at: DateTime<Utc>,
+        submitted_at: Timestamp,
     },
     Merged {
         actor: Option<String>,
-        created_at: DateTime<Utc>,
+        created_at: Timestamp,
     },
     Closed {
         actor: Option<String>,
-        created_at: DateTime<Utc>,
+        created_at: Timestamp,
     },
     Reopened {
         actor: Option<String>,
-        created_at: DateTime<Utc>,
+        created_at: Timestamp,
     },
     ForcePushed {
         actor: Option<String>,
-        created_at: DateTime<Utc>,
+        created_at: Timestamp,
     },
 }
 

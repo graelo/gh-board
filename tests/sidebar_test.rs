@@ -14,7 +14,7 @@ fn test_theme() -> ResolvedTheme {
 }
 
 fn test_pr() -> PullRequest {
-    use chrono::Utc;
+    use jiff::Timestamp;
     PullRequest {
         number: 42,
         title: "Test PR".to_owned(),
@@ -68,8 +68,8 @@ fn test_pr() -> PullRequest {
                 completed_at: None,
             },
         ],
-        updated_at: Utc::now(),
-        created_at: Utc::now(),
+        updated_at: Timestamp::now(),
+        created_at: Timestamp::now(),
         url: "https://github.com/owner/repo/pull/42".to_owned(),
         repo: Some(gh_board::types::RepoRef {
             owner: "owner".to_owned(),
@@ -85,7 +85,7 @@ fn test_pr() -> PullRequest {
 }
 
 fn test_detail() -> PrDetail {
-    use chrono::{Duration, Utc};
+    use jiff::{SignedDuration as Duration, Timestamp};
     PrDetail {
         body: "Detail body".to_owned(),
         reviews: vec![Review {
@@ -95,24 +95,24 @@ fn test_detail() -> PrDetail {
             }),
             state: ReviewState::Approved,
             body: "LGTM".to_owned(),
-            submitted_at: Some(Utc::now() - Duration::hours(1)),
+            submitted_at: Some(Timestamp::now() - Duration::from_hours(1)),
         }],
         review_threads: Vec::new(),
         timeline_events: vec![
             TimelineEvent::Comment {
                 author: Some("commenter".to_owned()),
                 body: "Nice work!".to_owned(),
-                created_at: Utc::now() - Duration::hours(3),
+                created_at: Timestamp::now() - Duration::from_hours(3),
             },
             TimelineEvent::Review {
                 author: Some("reviewer".to_owned()),
                 state: ReviewState::Approved,
                 body: "LGTM".to_owned(),
-                submitted_at: Utc::now() - Duration::hours(1),
+                submitted_at: Timestamp::now() - Duration::from_hours(1),
             },
             TimelineEvent::Merged {
                 actor: Some("merger".to_owned()),
-                created_at: Utc::now() - Duration::minutes(30),
+                created_at: Timestamp::now() - Duration::from_mins(30),
             },
         ],
         commits: vec![
@@ -120,7 +120,7 @@ fn test_detail() -> PrDetail {
                 sha: "abc1234567890".to_owned(),
                 message: "Initial commit".to_owned(),
                 author: Some("Author One".to_owned()),
-                committed_date: Some(Utc::now() - Duration::days(1)),
+                committed_date: Some(Timestamp::now() - Duration::from_hours(24)),
                 check_state: None,
             },
             Commit {
@@ -458,10 +458,10 @@ fn files_empty_shows_placeholder() {
 
 #[test]
 fn checks_grouped_by_workflow() {
-    use chrono::{Duration, Utc};
+    use jiff::{SignedDuration as Duration, Timestamp};
 
     let mut pr = test_pr();
-    let now = Utc::now();
+    let now = Timestamp::now();
     pr.check_runs = vec![
         CheckRun {
             name: "build".to_owned(),
@@ -470,7 +470,7 @@ fn checks_grouped_by_workflow() {
             url: None,
             workflow_run_id: Some(1),
             workflow_name: Some("CI".to_owned()),
-            started_at: Some(now - Duration::seconds(90)),
+            started_at: Some(now - Duration::from_secs(90)),
             completed_at: Some(now),
         },
         CheckRun {
@@ -480,7 +480,7 @@ fn checks_grouped_by_workflow() {
             url: None,
             workflow_run_id: Some(1),
             workflow_name: Some("CI".to_owned()),
-            started_at: Some(now - Duration::seconds(45)),
+            started_at: Some(now - Duration::from_secs(45)),
             completed_at: Some(now),
         },
         CheckRun {
@@ -490,7 +490,7 @@ fn checks_grouped_by_workflow() {
             url: None,
             workflow_run_id: Some(2),
             workflow_name: Some("Deploy".to_owned()),
-            started_at: Some(now - Duration::seconds(5)),
+            started_at: Some(now - Duration::from_secs(5)),
             completed_at: Some(now),
         },
         CheckRun {

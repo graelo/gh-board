@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use anyhow::{Context, Result};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use octocrab::Octocrab;
 use serde::Deserialize;
 
@@ -26,7 +26,7 @@ struct RawDependabotAlert {
     security_vulnerability: Option<RawSecurityVulnerability>,
     #[serde(default)]
     html_url: String,
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
 }
 
 #[derive(Deserialize, Default)]
@@ -84,7 +84,7 @@ struct RawCodeScanningAlert {
     most_recent_instance: Option<RawCodeScanningInstance>,
     #[serde(default)]
     html_url: String,
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
 }
 
 #[derive(Deserialize, Default)]
@@ -144,7 +144,7 @@ struct RawSecretScanningAlert {
     resolution: Option<String>,
     #[serde(default)]
     html_url: String,
-    created_at: DateTime<Utc>,
+    created_at: Timestamp,
 }
 
 #[derive(Deserialize)]

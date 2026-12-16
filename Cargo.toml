@@ -30,7 +30,7 @@ iocraft = "0.9.1"
 #
 # Cache
 moka = { version = "0.12", features = ["future"] }
-octocrab = "0.54"
+octocrab = "0.55"
 #
 # Markdown
 pulldown-cmark = "0.13"

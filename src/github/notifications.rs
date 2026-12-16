@@ -227,7 +227,7 @@ pub async fn mark_all_as_read(octocrab: &Arc<Octocrab>) -> Result<()> {
     octocrab
         .activity()
         .notifications()
-        .mark_all_as_read(chrono::Utc::now())
+        .mark_all_as_read(jiff::Timestamp::now())
         .await
         .context("marking all notifications as read")?;
     Ok(())
@@ -252,6 +252,37 @@ pub async fn unsubscribe(octocrab: &Arc<Octocrab>, thread_id: &str) -> Result<()
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn mark_all_as_read_sends_current_timestamp() {
+        use wiremock::{
+            Mock, MockServer, ResponseTemplate,
+            matchers::{method, path},
+        };
+
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+        let server = MockServer::start().await;
+        Mock::given(method("PUT"))
+            .and(path("/notifications"))
+            .respond_with(ResponseTemplate::new(205))
+            .expect(1)
+            .mount(&server)
+            .await;
+        let client = Arc::new(
+            Octocrab::builder()
+                .base_uri(server.uri())
+                .unwrap()
+                .build()
+                .unwrap(),
+        );
+        let before = jiff::Timestamp::now();
+        mark_all_as_read(&client).await.unwrap();
+        let after = jiff::Timestamp::now();
+        let requests = server.received_requests().await.unwrap();
+        let body: serde_json::Value = serde_json::from_slice(&requests[0].body).unwrap();
+        let timestamp: jiff::Timestamp = body["last_read_at"].as_str().unwrap().parse().unwrap();
+        assert!(timestamp >= before && timestamp <= after);
+    }
 
     #[test]
     fn parse_empty_filter() {

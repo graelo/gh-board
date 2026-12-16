@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use super::common::{Actor, Comment, Label, ReactionGroups, RepoRef, TimelineEvent};
@@ -46,8 +46,8 @@ pub struct Issue {
     pub reactions: ReactionGroups,
     #[serde(default)]
     pub labels: Vec<Label>,
-    pub updated_at: DateTime<Utc>,
-    pub created_at: DateTime<Utc>,
+    pub updated_at: Timestamp,
+    pub created_at: Timestamp,
     pub url: String,
     pub repo: Option<RepoRef>,
     #[serde(default)]

@@ -54,7 +54,8 @@ refetch_interval_minutes = 10
 # Initial view on startup: "prs", "issues", "actions", "alerts", "notifications", or "repo"
 view = "prs"
 
-# Date format: "relative" or a strftime format string like "%Y-%m-%d %H:%M"
+# Date format: "relative" or a Jiff strftime format string like "%Y-%m-%d %H:%M"
+# See https://docs.rs/jiff/latest/jiff/fmt/strtime/ for supported directives.
 date_format = "relative"
 
 [defaults.preview]

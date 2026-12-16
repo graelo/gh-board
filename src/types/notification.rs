@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use super::common::RepoRef;
@@ -65,5 +65,5 @@ pub struct Notification {
     pub repository: Option<RepoRef>,
     #[serde(default)]
     pub url: String,
-    pub updated_at: DateTime<Utc>,
+    pub updated_at: Timestamp,
 }

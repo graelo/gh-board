@@ -342,12 +342,7 @@ fn build_run_sidebar_meta(
         .map_or_else(|| "unknown".to_owned(), |a| a.login.clone());
 
     // Created timestamp
-    let fmt = "%Y-%m-%d %H:%M:%S";
-    let created_text = run
-        .created_at
-        .with_timezone(&chrono::Local)
-        .format(fmt)
-        .to_string();
+    let created_text = crate::util::format_local_date(run.created_at);
     let created_age = crate::util::format_date(&run.created_at, "relative");
 
     // Duration: elapsed (in-progress) or total (completed).
@@ -356,7 +351,7 @@ fn build_run_sidebar_meta(
         let dur = crate::util::format_duration(start, Some(run.updated_at));
         ("Duration:".to_owned(), dur)
     } else {
-        let dur = crate::util::format_duration(start, Some(chrono::Utc::now()));
+        let dur = crate::util::format_duration(start, Some(jiff::Timestamp::now()));
         ("Elapsed:".to_owned(), dur)
     };
     let updated_text = String::new();

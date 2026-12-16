@@ -41,10 +41,10 @@ struct RawWorkflowRun {
     run_number: u64,
     #[serde(default)]
     html_url: String,
-    created_at: chrono::DateTime<chrono::Utc>,
-    updated_at: chrono::DateTime<chrono::Utc>,
+    created_at: jiff::Timestamp,
+    updated_at: jiff::Timestamp,
     #[serde(default)]
-    run_started_at: Option<chrono::DateTime<chrono::Utc>>,
+    run_started_at: Option<jiff::Timestamp>,
 }
 
 #[derive(Deserialize)]
@@ -127,9 +127,9 @@ struct RawJob {
     #[serde(default)]
     conclusion: Option<String>,
     #[serde(default)]
-    started_at: Option<chrono::DateTime<chrono::Utc>>,
+    started_at: Option<jiff::Timestamp>,
     #[serde(default)]
-    completed_at: Option<chrono::DateTime<chrono::Utc>>,
+    completed_at: Option<jiff::Timestamp>,
     #[serde(default)]
     html_url: String,
     #[serde(default)]
@@ -145,9 +145,9 @@ struct RawStep {
     conclusion: Option<String>,
     number: u32,
     #[serde(default)]
-    started_at: Option<chrono::DateTime<chrono::Utc>>,
+    started_at: Option<jiff::Timestamp>,
     #[serde(default)]
-    completed_at: Option<chrono::DateTime<chrono::Utc>>,
+    completed_at: Option<jiff::Timestamp>,
 }
 
 // ---------------------------------------------------------------------------

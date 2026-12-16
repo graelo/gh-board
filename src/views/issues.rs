@@ -2118,18 +2118,9 @@ fn build_issue_sidebar_meta(
         )
     };
 
-    let fmt = "%Y-%m-%d %H:%M:%S";
-    let created_text = issue
-        .created_at
-        .with_timezone(&chrono::Local)
-        .format(fmt)
-        .to_string();
+    let created_text = crate::util::format_local_date(issue.created_at);
     let created_age = crate::util::format_date(&issue.created_at, "relative");
-    let updated_text = issue
-        .updated_at
-        .with_timezone(&chrono::Local)
-        .format(fmt)
-        .to_string();
+    let updated_text = crate::util::format_local_date(issue.updated_at);
     let updated_age = crate::util::format_date(&issue.updated_at, "relative");
 
     let reactions_text = format_reactions_text(&issue.reactions);

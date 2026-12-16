@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use super::common::Actor;
@@ -74,9 +74,9 @@ pub struct JobStep {
     pub conclusion: Option<RunConclusion>,
     pub number: u32,
     #[serde(default)]
-    pub started_at: Option<DateTime<Utc>>,
+    pub started_at: Option<Timestamp>,
     #[serde(default)]
-    pub completed_at: Option<DateTime<Utc>>,
+    pub completed_at: Option<Timestamp>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -85,8 +85,8 @@ pub struct WorkflowJob {
     pub name: String,
     pub status: RunStatus,
     pub conclusion: Option<RunConclusion>,
-    pub started_at: Option<DateTime<Utc>>,
-    pub completed_at: Option<DateTime<Utc>>,
+    pub started_at: Option<Timestamp>,
+    pub completed_at: Option<Timestamp>,
     pub html_url: String,
     pub steps: Vec<JobStep>,
 }
@@ -111,8 +111,8 @@ pub struct WorkflowRun {
     pub run_number: u64,
     /// URL used for the `o` keybinding (open in browser).
     pub html_url: String,
-    pub created_at: DateTime<Utc>,
-    pub updated_at: DateTime<Utc>,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
     #[serde(default)]
-    pub run_started_at: Option<DateTime<Utc>>,
+    pub run_started_at: Option<Timestamp>,
 }

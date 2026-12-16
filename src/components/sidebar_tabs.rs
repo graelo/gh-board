@@ -127,7 +127,7 @@ fn push_event_header(
     who: Option<&str>,
     action: &str,
     action_color: AppColor,
-    when: &chrono::DateTime<chrono::Utc>,
+    when: &jiff::Timestamp,
     theme: &ResolvedTheme,
 ) {
     let who = who.unwrap_or("unknown");

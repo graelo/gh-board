@@ -336,12 +336,7 @@ fn build_alert_sidebar_meta(
         AlertState::Unknown => (None, theme.text_faint),
     };
 
-    let fmt = "%Y-%m-%d %H:%M:%S";
-    let created_text = alert
-        .created_at
-        .with_timezone(&chrono::Local)
-        .format(fmt)
-        .to_string();
+    let created_text = crate::util::format_local_date(alert.created_at);
     let created_age = crate::util::format_date(&alert.created_at, "relative");
 
     SidebarMeta {

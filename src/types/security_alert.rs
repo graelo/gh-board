@@ -1,6 +1,6 @@
 use std::fmt;
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 // ---------------------------------------------------------------------------
@@ -98,7 +98,7 @@ pub struct SecurityAlert {
     /// `"owner/repo"` slug.
     pub repo: String,
     pub html_url: String,
-    pub created_at: DateTime<Utc>,
+    pub created_at: Timestamp,
     pub detail: AlertDetail,
 }
 

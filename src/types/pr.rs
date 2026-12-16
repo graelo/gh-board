@@ -1,4 +1,4 @@
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use super::common::{
@@ -115,8 +115,8 @@ pub struct PullRequest {
     pub files: Vec<File>,
     #[serde(default)]
     pub check_runs: Vec<CheckRun>,
-    pub updated_at: DateTime<Utc>,
-    pub created_at: DateTime<Utc>,
+    pub updated_at: Timestamp,
+    pub created_at: Timestamp,
     pub url: String,
     pub repo: Option<RepoRef>,
     /// Total comment count (from GraphQL `comments { totalCount }`).
@@ -198,8 +198,8 @@ mod tests {
             timeline_events: vec![],
             files: vec![],
             check_runs: vec![],
-            updated_at: Utc::now(),
-            created_at: Utc::now(),
+            updated_at: Timestamp::now(),
+            created_at: Timestamp::now(),
             url: String::new(),
             repo: Some(RepoRef {
                 owner: base_owner.into(),
